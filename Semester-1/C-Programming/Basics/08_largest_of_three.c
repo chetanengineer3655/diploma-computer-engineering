@@ -1,12 +1,24 @@
-// If statements compare three integers and keep the largest.
+// Compares three numbers to find the largest.
 #include <stdio.h>
-int main(void) {
-    int a, b, c, largest;
-    printf("Enter three integers: ");
-    if (scanf("%d %d %d", &a, &b, &c) != 3) return 1;
-    largest = a;
-    if (b > largest) largest = b;
-    if (c > largest) largest = c;
-    printf("Largest = %d\n", largest);
+
+int main(void)
+{
+    int a, b, c;
+
+    printf("Enter three numbers: ");
+    scanf("%d %d %d", &a, &b, &c);
+
+    if (a >= b && a >= c)
+    {
+        printf("Largest = %d\n", a);
+    }
+    else if (b >= a && b >= c)
+    {
+        printf("Largest = %d\n", b);
+    }
+    else
+    {
+        printf("Largest = %d\n", c);
+    }
     return 0;
 }

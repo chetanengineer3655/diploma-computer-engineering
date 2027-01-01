@@ -1,16 +1,27 @@
-// The reversed number is compared with the original number.
+// Compares a number with its reverse.
 #include <stdio.h>
-int main(void) {
-    int n, copy;
-    long long reversed = 0;
-    printf("Enter a non-negative integer: ");
-    if (scanf("%d", &n) != 1 || n < 0) return 1;
-    copy = n;
-    while (copy > 0) {
-        reversed = reversed * 10 + copy % 10;
-        copy /= 10;
+
+int main(void)
+{
+    int n, original, digit, reverse = 0;
+
+    printf("Enter a small positive number: ");
+    scanf("%d", &n);
+    original = n;
+
+    while (n > 0)
+    {
+        digit = n % 10;
+        reverse = reverse * 10 + digit;
+        n = n / 10;
     }
-    if (reversed == n) printf("Palindrome\n");
-    else printf("Not a palindrome\n");
+    if (original == reverse)
+    {
+        printf("Palindrome\n");
+    }
+    else
+    {
+        printf("Not a palindrome\n");
+    }
     return 0;
 }

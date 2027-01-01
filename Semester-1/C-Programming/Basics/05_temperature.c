@@ -1,9 +1,14 @@
-// The formula converts a Celsius value to Fahrenheit.
+// Converts Celsius to Fahrenheit using a formula.
 #include <stdio.h>
-int main(void) {
-    double celsius;
+
+int main(void)
+{
+    float celsius, fahrenheit;
+
     printf("Enter Celsius: ");
-    if (scanf("%lf", &celsius) != 1) return 1;
-    printf("Fahrenheit = %.2f\n", celsius * 9.0 / 5.0 + 32);
+    scanf("%f", &celsius);
+
+    fahrenheit = celsius * 9 / 5 + 32;
+    printf("Fahrenheit = %.2f\n", fahrenheit);
     return 0;
 }

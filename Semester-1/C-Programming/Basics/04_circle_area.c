@@ -1,10 +1,15 @@
-// The radius is multiplied by itself and pi to find the area.
+// Uses pi and the radius to calculate the area of a circle.
 #include <stdio.h>
-int main(void) {
-    double radius;
-    const double pi = 3.141592653589793;
+
+int main(void)
+{
+    float radius, area;
+    float pi = 3.14f;
+
     printf("Enter radius: ");
-    if (scanf("%lf", &radius) != 1 || radius < 0) return 1;
-    printf("Area = %.2f\n", pi * radius * radius);
+    scanf("%f", &radius);
+
+    area = pi * radius * radius;
+    printf("Area = %.2f\n", area);
     return 0;
 }

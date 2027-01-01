@@ -1,11 +1,17 @@
-// A for loop multiplies the integers from 1 to the given number.
+// Multiplies the numbers from 1 to n using a for loop.
 #include <stdio.h>
-int main(void) {
-    int n;
-    unsigned long long factorial = 1;
-    printf("Enter n (0-20): ");
-    if (scanf("%d", &n) != 1 || n < 0 || n > 20) return 1;
-    for (int i = 2; i <= n; i++) factorial *= (unsigned int)i;
-    printf("Factorial = %llu\n", factorial);
+
+int main(void)
+{
+    int n, i, fact = 1;
+
+    printf("Enter a number from 0 to 12: ");
+    scanf("%d", &n);
+
+    for (i = 1; i <= n; i++)
+    {
+        fact = fact * i;
+    }
+    printf("Factorial = %d\n", fact);
     return 0;
 }

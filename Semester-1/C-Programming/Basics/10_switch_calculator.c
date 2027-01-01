@@ -1,19 +1,37 @@
-// A switch chooses the operation entered by the user.
+// Uses switch to choose an arithmetic operation.
 #include <stdio.h>
-int main(void) {
-    double a, b;
-    char operation;
-    printf("Enter an expression such as 8 + 2: ");
-    if (scanf("%lf %c %lf", &a, &operation, &b) != 3) return 1;
-    switch (operation) {
-        case '+': printf("%.2f\n", a+b); break;
-        case '-': printf("%.2f\n", a-b); break;
-        case '*': printf("%.2f\n", a*b); break;
-        case '/':
-            if (b == 0) printf("Cannot divide by zero.\n");
-            else printf("%.2f\n", a/b);
+
+int main(void)
+{
+    float a, b;
+    char op;
+
+    printf("Enter two numbers and an operator: ");
+    scanf("%f %f %c", &a, &b, &op);
+
+    switch (op)
+    {
+        case '+':
+            printf("Result = %.2f\n", a + b);
             break;
-        default: printf("Unknown operation.\n");
+        case '-':
+            printf("Result = %.2f\n", a - b);
+            break;
+        case '*':
+            printf("Result = %.2f\n", a * b);
+            break;
+        case '/':
+            if (b != 0)
+            {
+                printf("Result = %.2f\n", a / b);
+            }
+            else
+            {
+                printf("Cannot divide by zero.\n");
+            }
+            break;
+        default:
+            printf("Invalid operator.\n");
     }
     return 0;
 }

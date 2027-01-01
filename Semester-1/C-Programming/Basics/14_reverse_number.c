@@ -1,14 +1,19 @@
-// A while loop takes digits from the end to build the reversed number.
+// Takes digits from the end to reverse a number.
 #include <stdio.h>
-int main(void) {
-    int n;
-    long long reversed = 0;
-    printf("Enter a non-negative integer: ");
-    if (scanf("%d", &n) != 1 || n < 0) return 1;
-    while (n > 0) {
-        reversed = reversed * 10 + n % 10;
-        n /= 10;
+
+int main(void)
+{
+    int n, digit, reverse = 0;
+
+    printf("Enter a small positive number: ");
+    scanf("%d", &n);
+
+    while (n > 0)
+    {
+        digit = n % 10;
+        reverse = reverse * 10 + digit;
+        n = n / 10;
     }
-    printf("Reversed = %lld\n", reversed);
+    printf("Reversed = %d\n", reverse);
     return 0;
 }

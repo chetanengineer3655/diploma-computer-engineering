@@ -1,11 +1,23 @@
-// This example uses the four basic arithmetic operations.
+// Finds the sum, difference, product and division of two numbers.
 #include <stdio.h>
-int main(void) {
-    double a, b;
+
+int main(void)
+{
+    float a, b;
+
     printf("Enter two numbers: ");
-    if (scanf("%lf %lf", &a, &b) != 2) return 1;
-    printf("Sum = %.2f\nDifference = %.2f\nProduct = %.2f\n", a+b, a-b, a*b);
-    if (b != 0) printf("Division = %.2f\n", a/b);
-    else printf("Cannot divide by zero.\n");
+    scanf("%f %f", &a, &b);
+
+    printf("Sum = %.2f\n", a + b);
+    printf("Difference = %.2f\n", a - b);
+    printf("Product = %.2f\n", a * b);
+    if (b != 0)
+    {
+        printf("Division = %.2f\n", a / b);
+    }
+    else
+    {
+        printf("Cannot divide by zero.\n");
+    }
     return 0;
 }
