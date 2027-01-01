@@ -1,46 +1,48 @@
-// A small menu stores item names and quantities while the program is running.
+// Adds and shows item names and quantities during one run.
 #include <stdio.h>
-#include <string.h>
-#define LIMIT 10
-#define NAME_SIZE 40
-typedef struct {
-    char name[NAME_SIZE];
-    int quantity;
-} Item;
-int main(void) {
-    Item items[LIMIT];
-    int count = 0, choice;
-    while (1) {
-        printf("\n1. Add item\n2. Show items\n3. Exit\nChoice: ");
-        if (scanf("%d", &choice) != 1) return 1;
-        if (choice == 3) break;
-        if (choice == 1) {
-            int ch;
-            if (count == LIMIT) {
+
+int main(void)
+{
+    char name[10][20];
+    int quantity[10];
+    int choice, count = 0, i;
+
+    do
+    {
+        printf("\n1. Add item\n2. Show items\n3. Exit\n");
+        printf("Enter choice: ");
+        scanf("%d", &choice);
+
+        if (choice == 1)
+        {
+            if (count < 10)
+            {
+                printf("Enter one-word item name: ");
+                scanf("%19s", name[count]);
+                printf("Enter quantity: ");
+                scanf("%d", &quantity[count]);
+                count++;
+            }
+            else
+            {
                 printf("Inventory is full.\n");
-                continue;
             }
-            while ((ch = getchar()) != '\n' && ch != EOF) {}
-            printf("Item name: ");
-            if (fgets(items[count].name, NAME_SIZE, stdin) == NULL) return 1;
-            size_t length = strcspn(items[count].name, "\n");
-            if (items[count].name[length] == '\n') items[count].name[length] = '\0';
-            else while ((ch = getchar()) != '\n' && ch != EOF) {}
-            if (items[count].name[0] == '\0') {
-                printf("Name cannot be empty.\n");
-                continue;
+        }
+        else if (choice == 2)
+        {
+            if (count == 0)
+            {
+                printf("No items yet.\n");
             }
-            printf("Quantity: ");
-            if (scanf("%d", &items[count].quantity) != 1) return 1;
-            if (items[count].quantity < 0) {
-                printf("Quantity cannot be negative.\n");
-                continue;
+            for (i = 0; i < count; i++)
+            {
+                printf("%s - %d\n", name[i], quantity[i]);
             }
-            count++;
-        } else if (choice == 2) {
-            if (count == 0) printf("No items yet.\n");
-            for (int i = 0; i < count; i++) printf("%d. %s - %d\n", i+1, items[i].name, items[i].quantity);
-        } else printf("Choose 1 to 3.\n");
-    }
+        }
+        else if (choice != 3)
+        {
+            printf("Invalid choice.\n");
+        }
+    } while (choice != 3);
     return 0;
 }
